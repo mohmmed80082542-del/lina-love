@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة للينا ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1, h2 {
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.yes {
+  background: #ffffff;
+  color: #ff4d6d;
+  font-weight: 600;
+}
+
+.yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ffffff;
+}
+
+.no {
+  background: #ff4d6d;
+  color: white;
+  position: absolute;
+  font-weight: 600;
+}
+
+.no:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff4d6d;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 30px;
+  margin: auto;
+  display: inline-block;
+  min-width: 250px;
+}
+
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <div class="card">
+    <h1>يا لينا... عندي سؤال مهم ❤️</h1>
+    <p>جاوبي بصراحة...</p>
+    <h2>بتحبيني؟</h2>
+    <button class="yes" onclick="yes()">نعم</button>
+    <button class="no" id="noBtn">لا</button>
+  </div>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let current = 0;
+let questions = [
+"طيب سؤال مهم… انا احلى ولا القهوة؟ ☕😏",
+"لو زعلت مني… كم دقيقة وبتسامحيني؟ 😂",
+"بتغاري لو حكيت مع غيرك؟ 👀",
+"لو قلتلك نطلع هلأ… بتجهزي بسرعة ولا ساعة؟ 😆",
+"مين بدأ يحب الثاني بصراحة؟ 🤭",
+"لو خيرتك بيني وبين النوم… شو تختاري؟ 😴😏"
+];
+
+noBtn.addEventListener("mouseover", function() {
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yes() {
+  document.getElementById("main").innerHTML =
+    "<div class='card'><h2>" + questions[current] + "</h2><button onclick='nextQ()'>التالي 😂</button></div>";
+  current++;
+  document.getElementById("music").play();
+  startHearts();
+}
+
+function nextQ() {
+  if(current < questions.length){
+    document.getElementById("main").innerHTML =
+      "<div class='card'><h2>" + questions[current] + "</h2><button onclick='nextQ()'>التالي 😂</button></div>";
+    current++;
+  } else {
+    document.getElementById("main").innerHTML =
+      "<div class='card'><h1>احلى لينا ❤️</h1><p>بعرف يمكن ما بحب اقلك انو انتي خدا كثير منيح وكثير عسل وبحب اقلك مشاء  الله عليكي بتحنني بتنحبي بسرعة ربنا يخليكي وما يحرمني من طلتك الحلوة دس يمزة</p></div>";
+  }
+}
+
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
